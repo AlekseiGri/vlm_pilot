@@ -1,0 +1,30 @@
+vlm_pilot:
+  ros__parameters:
+    # === IMPORTANT: enter your PC's (Windows) IP on the local network ===
+    # Find it on the PC: ipconfig -> IPv4 address of the Wi-Fi adapter.
+    server_url: "http://192.168.40.10:8000/infer"
+
+    # VLM polling rate (Hz). Effectively ~once every 3-4 s due to inference on the RTX 3050.
+    rate_hz: 1.5
+    request_timeout: 60.0
+    # Command re-publish rate — keeps the wheels moving between VLM decisions.
+    publish_rate_hz: 10.0
+    # Pulse: the command lives for N seconds, then STOP until the next frame (safe
+    # with slow inference). 0 = drive continuously until the next decision.
+    pulse_sec: 1.0
+
+    # Command topic — the same one the PS4 joystick uses.
+    cmd_vel_topic: "/diff_drive_controller/cmd_vel"
+
+    # Camera (ELP USB webcam, /dev/video0 -> index 0)
+    camera_backend: "opencv"   # auto | opencv | picamera2
+    video_source: 0            # /dev/videoN index
+    image_width: 320       # smaller frame -> proportionally fewer visual tokens -> faster VLM
+    image_height: 240
+    jpeg_quality: 75
+
+    # Velocities (m/s and rad/s). Start with small values!
+    forward_speed: 0.15
+    turn_forward_speed: 0.05
+    turn_speed: 0.6
+    search_speed: 0.5
